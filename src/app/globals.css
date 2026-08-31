@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --apex-bg: #06080c;
+  --apex-surface: #0b0f16;
+  --apex-raised: #111821;
+  --apex-overlay: #161d28;
+  --apex-border: rgba(148, 163, 184, 0.14);
+  --apex-text: #e8eef4;
+  --apex-muted: #8b95a3;
+  --apex-intel: #2dd4bf;
+  --apex-attack: #34d399;
+  --apex-conserve: #fbbf24;
+  --apex-defend: #f87171;
+  --apex-hold: #60a5fa;
+}
+
+@theme inline {
+  --color-apex-bg: var(--apex-bg);
+  --color-apex-surface: var(--apex-surface);
+  --color-apex-raised: var(--apex-raised);
+  --color-apex-overlay: var(--apex-overlay);
+  --color-apex-border: var(--apex-border);
+  --color-apex-text: var(--apex-text);
+  --color-apex-muted: var(--apex-muted);
+  --color-apex-intel: var(--apex-intel);
+  --color-apex-attack: var(--apex-attack);
+  --color-apex-conserve: var(--apex-conserve);
+  --color-apex-defend: var(--apex-defend);
+  --color-apex-hold: var(--apex-hold);
+  --font-sans: var(--font-ibm);
+  --font-display: var(--font-oxanium);
+  --font-mono: var(--font-ibm-mono);
+}
+
+html,
+body {
+  background: var(--apex-bg);
+  color: var(--apex-text);
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-ibm), "IBM Plex Sans", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.28);
+  color: #fff;
+}
+
+.apex-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.apex-scan {
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(45, 212, 191, 0.015) 50%,
+    transparent 100%
+  );
+}
+
+.num {
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  transition: color 200ms ease;
+}
+
+@keyframes pulse-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.live-dot {
+  animation: pulse-live 1.6s ease-in-out infinite;
+}
+
+@keyframes strategy-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.strategy-enter {
+  animation: strategy-in 280ms ease-out;
+}
+
+.car-move {
+  transition: transform 120ms linear;
+}
